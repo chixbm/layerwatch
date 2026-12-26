@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check before you join - Layerwatch</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/ui/style.css">
+<script src="/ui/check.js" defer></script>
+</head>
+<body>
+<main id="view">
+  <h1>Check before you join</h1>
+  <p>Scan your connection, your device and a website before you sign up to do paid online work.</p>
+  <form id="scan" class="box">
+    <label for="address">Website you want to join (optional)</label>
+    <input id="address" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="example.com">
+    <button class="primary">Scan now</button>
+    <p class="muted">To do this, your internet address is looked up at RIPE NCC and the Tor Project, and the website is opened and looked up at its registry. Layerwatch keeps no record of the scan.</p>
+  </form>
+  <div id="results" aria-live="polite"></div>
+  <h2>What no scan can see</h2>
+  <p>Each site has private rules, so a clean scan is not a promise that you will be accepted. Most of these sites also forbid a second account, someone else's identity, and sharing or selling an account. Layerwatch is not connected to any of them.</p>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>

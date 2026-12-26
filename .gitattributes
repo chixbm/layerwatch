@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+READ-ME-FIRST.txt text eol=crlf

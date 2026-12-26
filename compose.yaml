@@ -1,0 +1,101 @@
+name: layerwatch
+
+x-app: &app
+  build: .
+  image: layerwatch:1.0.0
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 40s
+
+x-app-env: &app-env
+  LW_ENV: production
+  LW_DATABASE_URL: postgresql+psycopg://layerwatch_app:${LW_APP_DB_PASSWORD:?run deploy/init-secrets.sh}@db:5432/layerwatch
+  LW_KEY_PEPPER: ${LW_KEY_PEPPER:?run deploy/init-secrets.sh}
+  LW_ACCOUNT_RULE_SET_VERSION: ${LW_ACCOUNT_RULE_SET_VERSION:-accounts-2026.12.2}
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      LW_DOMAIN: ${LW_DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      edge: {ipv4_address: 172.28.7.10}
+    depends_on:
+      api: {condition: service_healthy}
+
+  api:
+    <<: *app
+    environment:
+      <<: *app-env
+      LW_SIGNING_KEY: ${LW_SIGNING_KEY:-}
+      FORWARDED_ALLOW_IPS: 172.28.7.10  # client addresses are believed from Caddy only
+    networks: [edge, backend]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/readyz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  worker:
+    <<: *app
+    command: ["layerwatch", "worker"]
+    environment: *app-env
+    networks: [backend]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "layerwatch", "worker-health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["layerwatch", "migrate"]
+    environment:
+      <<: *app-env
+      LW_MIGRATION_DATABASE_URL: postgresql+psycopg://layerwatch_owner:${LW_OWNER_DB_PASSWORD:?run deploy/init-secrets.sh}@db:5432/layerwatch
+    networks: [backend]
+    depends_on:
+      db: {condition: service_healthy}
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: layerwatch_owner
+      POSTGRES_PASSWORD: ${LW_OWNER_DB_PASSWORD:?run deploy/init-secrets.sh}
+      POSTGRES_DB: layerwatch
+      LW_APP_DB_PASSWORD: ${LW_APP_DB_PASSWORD:?run deploy/init-secrets.sh}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U layerwatch_owner -d layerwatch"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+networks:
+  edge:
+    ipam: {config: [{subnet: 172.28.7.0/24}]}
+  backend:
+    internal: true
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:

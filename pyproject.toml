@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layerwatch"
+version = "1.0.0"
+description = "Multi-tenant 4-layer telemetry detection service (network, TLS, DNS, host lineage)"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "sqlalchemy>=2.0.30",
+  "psycopg[binary]>=3.2",
+  "cryptography>=43",
+  "prometheus-client>=0.20",
+  "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6", "mypy>=1.11", "pip-audit>=2.7"]
+# Real PostgreSQL for the RLS tests without Docker.
+pg-test = ["pixeltable-pgserver"]
+
+[project.scripts]
+layerwatch = "layerwatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+layerwatch = ["migrations/*.sql", "ui/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4"]
+# S101: asserts only narrow types for mypy. B008: FastAPI dependencies. E501: the formatter owns line length. S608: every value is a bound
+# parameter; only constant fragments are concatenated, and db.Tx enforces the tenant filter.
+ignore = ["S101", "B008", "E501", "S608"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+check_untyped_defs = true

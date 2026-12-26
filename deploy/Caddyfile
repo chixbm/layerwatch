@@ -1,0 +1,47 @@
+# Caddy obtains and renews certificates by itself and redirects HTTP to HTTPS.
+{
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 30s
+			idle 60s
+		}
+	}
+}
+
+{$LW_DOMAIN:localhost} {
+	tls {
+		protocols tls1.2 tls1.3
+	}
+
+	# Metrics and readiness detail stay on the private network.
+	@private path /metrics /readyz /docs /openapi.json
+	respond @private 404
+
+	request_body {
+		max_size 5MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# Caddy replaces any X-Forwarded-For sent by a client with the real peer address.
+	reverse_proxy api:8000 {
+		health_uri /readyz
+		health_interval 10s
+		lb_try_duration 5s
+	}
+
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+			}
+		}
+	}
+}

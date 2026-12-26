@@ -1,0 +1,8 @@
+.git
+.env
+*.db*
+**/__pycache__
+tests
+docs
+layerwatch-data
+.venv

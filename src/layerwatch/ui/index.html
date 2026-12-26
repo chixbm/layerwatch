@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layerwatch</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/ui/style.css">
+<script src="/ui/app.js" defer></script>
+</head>
+<body>
+<main id="signin" class="signin" hidden>
+  <h1>Layerwatch</h1>
+  <p>Paste the sign-in key you were given. It stays in this browser tab and is forgotten when you close it.</p>
+  <form id="signin-form">
+    <label for="key">Sign-in key</label>
+    <input id="key" type="password" autocomplete="current-password" spellcheck="false" placeholder="lwk_..." required>
+    <button class="primary">Sign in</button>
+  </form>
+  <p id="signin-error" class="error" role="alert"></p>
+  <p>Joining a site that pays for online tasks? <a href="/check">Check the risks first</a>. No key needed.</p>
+</main>
+<div id="app" hidden>
+  <header>
+    <strong>Layerwatch</strong>
+    <nav id="nav" aria-label="Sections"></nav>
+    <span id="org"></span>
+    <button id="signout">Sign out</button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Layerwatch needs JavaScript.</noscript>
+</body>
+</html>

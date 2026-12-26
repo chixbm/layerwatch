@@ -1,0 +1,127 @@
+LAYERWATCH - READ ME FIRST
+
+Layerwatch does two things:
+
+  A. Risk scan: checks your connection, your device and a website before you
+     join a site that pays for online work.
+  B. Account check: finds accounts in your own platform that may be fake,
+     duplicated or copying answers.
+
+
+==============================================================
+1. INSTALL AND START
+==============================================================
+
+You need an internet connection and Python 3.12 or newer.
+
+WINDOWS
+
+  1. Install Python from https://www.python.org/downloads/
+     Tick "Add python.exe to PATH" in the installer.
+  2. Right-click layerwatch.zip and choose "Extract All".
+     Do not run it from inside the zip.
+  3. Open the layerwatch folder and double-click start.bat.
+     If Windows shows a warning, continue only if you got this file from
+     someone you trust.
+
+LINUX (Ubuntu 24.04 or newer, Debian 13 or newer)
+
+  Open a terminal in the folder with the zip and run, one by one:
+
+      sudo apt install python3-venv unzip
+      unzip layerwatch.zip
+      cd layerwatch
+      sh start.sh
+
+ON BOTH
+
+  - The first start takes a minute or two. Your browser then opens by itself.
+    If it does not, open http://127.0.0.1:8000
+  - The window shows your sign-in key ONCE. Save it in a password manager.
+  - Keep the window open while you use Layerwatch.
+  - To stop, press Ctrl+C in the window. To start again, open start.bat
+    (Windows) or run  sh start.sh  (Linux).
+
+
+==============================================================
+2. RISK SCAN BEFORE YOU JOIN A SITE (no key needed)
+==============================================================
+
+  1. Open http://127.0.0.1:8000/check
+  2. Type the website's address, for example  example.com  (optional).
+  3. Click "Scan now" and wait a few seconds.
+
+What the results mean:
+
+  Stop          Do not continue until this is solved.
+  High risk     Solve this before you join.
+  Be careful    A smaller warning. Read the advice.
+  OK            Nothing wrong was found in this check.
+  Not checked   It could not be checked. This does NOT mean safe.
+
+Each warning says what was found and what to do.
+
+A clean result is not a promise that a site will accept you: every site has
+private rules. The scan looks up your internet address at RIPE NCC and the Tor
+Project. Layerwatch does not save the scan.
+
+
+==============================================================
+3. CHECK THE ACCOUNTS OF YOUR OWN PLATFORM (key needed)
+==============================================================
+
+Only use data that you are allowed to use.
+
+  1. Open http://127.0.0.1:8000 and sign in with your key.
+  2. Click "Import data", then "Download the CSV template".
+  3. Fill one row for each event: a signup, login, identity or piece of work.
+     Leave cells empty when they do not apply. Remove the example rows.
+     Use events from the last 30 days.
+  4. Choose your file and click "Import". Rejected rows are listed with the
+     reason, so you can correct them and import the file again.
+  5. Click "Accounts" to see the accounts to review. Click one to see why.
+  6. Write your reason, then click "Confirm problem" or
+     "Dismiss, account is fine".
+
+A result is a reason to look, not proof. Honest people use VPNs and share
+computers too. Ask the person before you close an account.
+
+After you review about 30 cases, "Overview" shows how often Layerwatch was
+right for you.
+
+Other pages:
+
+  Computers       Signs that a computer was hacked (needs monitoring data)
+  Keys            Give each person or program its own key, or stop one
+  Activity log    Who did what, and a signed report to download
+
+
+==============================================================
+4. PROBLEMS
+==============================================================
+
+  Lost the key
+      Windows: open a terminal in the folder and run  .\start.bat --new-key
+      Linux:   sh start.sh --new-key
+
+  "Port 8000 is already in use"
+      Add  --port 8001  to the command, and open 8001 instead of 8000.
+
+  "Python 3.12 or newer is needed"
+      Install Python as in part 1, then start again.
+
+  "One part of Python is missing" (Linux)
+      Run  sudo apt install python3-venv  and start again.
+
+
+==============================================================
+5. KEEP YOUR DATA SAFE
+==============================================================
+
+  - Your data stays in the layerwatch-data folder on your computer.
+  - Never send that folder to anyone. It holds your data and secrets.
+  - To back up, stop Layerwatch and copy the whole folder to a safe place.
+  - To share Layerwatch, send the original zip, not your used folder.
+
+This version works only on the computer it runs on. Technical details and the
+server setup are in README.md.

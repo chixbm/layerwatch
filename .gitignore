@@ -1,0 +1,8 @@
+.env
+*.db
+*.db-*
+__pycache__/
+*.egg-info/
+.venv/
+.*_cache/
+layerwatch-data/
