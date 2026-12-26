@@ -1,6 +1,6 @@
 FROM python:3.12-slim AS build
 WORKDIR /src
-COPY pyproject.toml requirements.lock ./
+COPY pyproject.toml requirements.lock LICENSE ./
 COPY src ./src
 RUN python -m venv /venv && /venv/bin/pip install --no-cache-dir -c requirements.lock .
 

@@ -4,7 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "layerwatch"
-version = "1.0.0"
+version = "1.0.1"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Multi-tenant 4-layer telemetry detection service (network, TLS, DNS, host lineage)"
 requires-python = ">=3.12"
 dependencies = [

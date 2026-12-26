@@ -2,7 +2,7 @@ name: layerwatch
 
 x-app: &app
   build: .
-  image: layerwatch:1.0.0
+  image: layerwatch:1.0.1
   restart: unless-stopped
   read_only: true
   tmpfs: [/tmp]

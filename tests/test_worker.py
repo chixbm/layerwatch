@@ -175,7 +175,8 @@ def test_crashed_worker_lease_is_taken_over(service, monkeypatch):
     assert not service.worker.run_once()  # the lease is respected while it lasts
     real = worker.now_us
     monkeypatch.setattr(worker, "now_us", lambda: real() + 300 * US)
-    assert service.worker.run_once()
+    # Other tests share the database, and their hosts may have become due in these five minutes too.
+    service.drain()
     assert t.alerts("open")
     with pytest.raises(worker.LeaseLost):
         dead._step(t.tenant_id, "ws-1")

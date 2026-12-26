@@ -175,3 +175,7 @@ Point `LW_TEST_PG_URL` at a disposable server: the tests create and drop databas
   `layerwatch_auth_failures_total`, `layerwatch_rate_limited_total`.
 - **Back up** the database and `.env` separately. Losing `LW_KEY_PEPPER` invalidates every API key.
 - **Retention:** events 30 days, alerts and their evidence 365 days, audit log kept indefinitely.
+
+## License
+
+[MIT](LICENSE): free to use, change and sell, with no warranty.
